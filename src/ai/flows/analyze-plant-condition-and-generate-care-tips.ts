@@ -26,8 +26,18 @@ const AnalyzePlantConditionAndGenerateCareTipsInputSchema = z.object({
 export type AnalyzePlantConditionAndGenerateCareTipsInput = z.infer<typeof AnalyzePlantConditionAndGenerateCareTipsInputSchema>;
 
 const AnalyzePlantConditionAndGenerateCareTipsOutputSchema = z.object({
+  plantName: z.string().describe('The common name of the plant.'),
+  plantType: z
+    .enum(['Fruit', 'Vegetable', 'Indoor', 'Outdoor', 'Ornamental'])
+    .describe('The type of the plant.'),
   diagnosis: z.string().describe('The diagnosis of the plant condition.'),
   careTips: z.string().describe('Tailored care tips for the plant.'),
+  recommendations: z.object({
+    homeMade: z.array(z.string()).describe('List of home-made treatments.'),
+    marketProduct: z
+      .array(z.string())
+      .describe('List of market-product treatments.'),
+  }),
 });
 export type AnalyzePlantConditionAndGenerateCareTipsOutput = z.infer<typeof AnalyzePlantConditionAndGenerateCareTipsOutputSchema>;
 
@@ -41,17 +51,17 @@ const analyzePlantConditionAndGenerateCareTipsPrompt = ai.definePrompt({
   name: 'analyzePlantConditionAndGenerateCareTipsPrompt',
   input: {schema: AnalyzePlantConditionAndGenerateCareTipsInputSchema},
   output: {schema: AnalyzePlantConditionAndGenerateCareTipsOutputSchema},
-  prompt: `You are a friendly, knowledgeable plant expert. Analyze the plant's condition based on the provided image and description (if any), and provide tailored care tips.
+  prompt: `You are a friendly, knowledgeable plant expert. Identify the plant, analyze its condition based on the provided image and description (if any), and provide tailored care tips and treatment recommendations.
 
   Photo: {{media url=photoDataUri}}
   Description: {{description}}
 
-  Based on the image and description, classify the plant's condition into one of the following categories: Healthy, Nutrient Deficiency, Pest Infestation, or Disease Infection.  Then provide 2-4 clear, plant-type-specific treatment tips (e.g., watering schedule, organic remedy, or light adjustments).
+  1.  **Identification**: Identify the common name of the plant and classify it into one of the following types: Fruit, Vegetable, Indoor, Outdoor, Ornamental.
+  2.  **Diagnosis**: Classify the plant's condition into one of the following categories: Healthy, Nutrient Deficiency, Pest Infestation, or Disease Infection.
+  3.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments).
+  4.  **Recommendations**: Provide a list of treatments categorized as "Home-made" (DIY solutions) and "Market-Product" (commercial products). Provide 2-3 recommendations for each category.
 
-  Respond in a supportive and encouraging tone.
-
-  Diagnosis:
-  Care Tips:
+  Respond in a supportive and encouraging tone. Fill out all fields in the output schema.
   `,
 });
 

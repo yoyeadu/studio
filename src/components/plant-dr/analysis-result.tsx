@@ -2,7 +2,8 @@ import type { AnalyzePlantConditionAndGenerateCareTipsOutput } from "@/ai/flows/
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { CheckCircle2, AlertTriangle, Leaf, Droplets, Sun, Bug, HeartPulse } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Leaf, Droplets, Sun, Bug, HeartPulse, ShoppingCart, Home } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type AnalysisResultProps = {
   result: AnalyzePlantConditionAndGenerateCareTipsOutput;
@@ -30,7 +31,8 @@ export function AnalysisResult({ result }: AnalysisResultProps) {
   return (
     <div className="w-full space-y-6">
        <div className="flex flex-col items-center text-center">
-        <h2 className="text-3xl font-bold tracking-tighter">Diagnosis Result</h2>
+        <h2 className="text-3xl font-bold tracking-tighter">{result.plantName}</h2>
+        <p className="text-muted-foreground">{result.plantType}</p>
       </div>
       <Card className="shadow-lg">
         <CardHeader>
@@ -73,11 +75,50 @@ export function AnalysisResult({ result }: AnalysisResultProps) {
             Don’t rely completely on AI results. Use them as guidance and confirm with observation before taking any major action.
             </AlertDescription>
           </Alert>
-          <p className="text-center w-full text-muted-foreground">
-            Please take care of your plants regularly — prevention is the best treatment.
-          </p>
         </CardFooter>
       </Card>
+      
+      {!isHealthy && (
+        <Card>
+            <CardHeader>
+                <CardTitle>Treatment Recommendations</CardTitle>
+                <CardDescription>
+                    Here are some additional treatments to help your plant recover and thrive.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Tabs defaultValue="home-made" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="home-made"><Home className="mr-2"/>Home-made</TabsTrigger>
+                        <TabsTrigger value="market-product"><ShoppingCart className="mr-2"/>Market-Product</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="home-made" className="mt-4">
+                        <ul className="space-y-3">
+                            {result.recommendations.homeMade.map((item, index) => (
+                                <li key={`home-${index}`} className="flex items-start gap-3">
+                                    <Leaf className="h-5 w-5 mt-1 text-primary" />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </TabsContent>
+                    <TabsContent value="market-product" className="mt-4">
+                        <ul className="space-y-3">
+                            {result.recommendations.marketProduct.map((item, index) => (
+                                <li key={`market-${index}`} className="flex items-start gap-3">
+                                    <ShoppingCart className="h-5 w-5 mt-1 text-primary" />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </TabsContent>
+                </Tabs>
+            </CardContent>
+        </Card>
+      )}
+       <div className="text-center text-sm text-muted-foreground">
+            Please take care of your plants regularly — prevention is the best treatment.
+        </div>
     </div>
   );
 }
