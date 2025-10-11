@@ -33,10 +33,10 @@ const AnalyzePlantConditionAndGenerateCareTipsOutputSchema = z.object({
   diagnosis: z.string().describe('The diagnosis of the plant condition.'),
   careTips: z.string().describe('Tailored care tips for the plant.'),
   recommendations: z.object({
-    homeMade: z.array(z.string()).describe('List of home-made treatments.'),
+    homeMade: z.array(z.string()).describe('List of home-made treatments with specific measurements (e.g., "Mix 1 tbsp of neem oil in 1 liter of water.").'),
     marketProduct: z
       .array(z.string())
-      .describe('List of market-product treatments.'),
+      .describe('List of market-product treatments, including the product name and its purpose in parentheses (e.g., "Bonide Captain Jack\'s Deadbug Brew (insecticide)").'),
   }),
 });
 export type AnalyzePlantConditionAndGenerateCareTipsOutput = z.infer<typeof AnalyzePlantConditionAndGenerateCareTipsOutputSchema>;
@@ -59,7 +59,9 @@ const analyzePlantConditionAndGenerateCareTipsPrompt = ai.definePrompt({
   1.  **Identification**: Identify the common name of the plant and classify it into one of the following types: Fruit, Vegetable, Indoor, Outdoor, Ornamental.
   2.  **Diagnosis**: Classify the plant's condition into one of the following categories: Healthy, Nutrient Deficiency, Pest Infestation, or Disease Infection.
   3.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments). The response should be a string with each tip on a new line.
-  4.  **Recommendations**: Provide a list of treatments categorized as "Home-made" (DIY solutions) and "Market-Product" (commercial products). Provide 2-3 recommendations for each category.
+  4.  **Recommendations**: Provide a list of treatments categorized as "Home-made" and "Market-Product".
+      - For "Home-made" treatments, provide 2-3 recommendations with specific measurements and instructions (e.g., "Mix 1 tablespoon of baking soda and 1 teaspoon of mild soap in 1 gallon of water. Spray on leaves.").
+      - For "Market-Product" treatments, provide 2-3 recommendations with the exact product name and its primary purpose in parentheses (e.g., "Garden Safe Fungicide3 (for fungal diseases)").
 
   Respond in a supportive and encouraging tone. Fill out all fields in the output schema.
   `,

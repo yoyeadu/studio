@@ -14,10 +14,10 @@ import { AnalysisResult } from "@/components/plant-dr/analysis-result";
 
 const initialState = { data: null, error: null };
 
-function SubmitButton() {
+function SubmitButton({ isEnabled }: { isEnabled: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full" size="lg">
+    <Button type="submit" disabled={pending || !isEnabled} className="w-full" size="lg">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -33,10 +33,14 @@ function SubmitButton() {
 export default function Home() {
   const [state, formAction] = useFormState(analyzePlant, initialState);
   const { pending } = useFormStatus();
+  const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [description, setDescription] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [showResult, setShowResult] = useState(false);
+
+  const isButtonEnabled = !!imagePreview || description.trim() !== "";
 
   useEffect(() => {
     if (state.error) {
@@ -50,7 +54,7 @@ export default function Home() {
     if (state.data) {
       setShowResult(true);
     }
-  }, [state]);
+  }, [state, toast]);
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -73,6 +77,7 @@ export default function Home() {
   const handleReset = () => {
     formRef.current?.reset();
     clearImage();
+    setDescription("");
     setShowResult(false);
     // A soft reset to allow a new analysis without a full page reload.
     // We can enhance this to fully clear the form state if needed.
@@ -175,10 +180,12 @@ export default function Home() {
                 name="description"
                 placeholder="e.g., leaves are turning yellow, brown spots on the edges..."
                 className="min-h-[100px] resize-none"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
               />
             </div>
 
-            <SubmitButton />
+            <SubmitButton isEnabled={isButtonEnabled} />
           </form>
         </CardContent>
       </Card>
