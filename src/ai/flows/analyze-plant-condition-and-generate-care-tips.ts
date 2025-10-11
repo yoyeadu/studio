@@ -58,7 +58,7 @@ const analyzePlantConditionAndGenerateCareTipsPrompt = ai.definePrompt({
 
   1.  **Identification**: Identify the common name of the plant and classify it into one of the following types: Fruit, Vegetable, Indoor, Outdoor, Ornamental.
   2.  **Diagnosis**: Classify the plant's condition into one of the following categories: Healthy, Nutrient Deficiency, Pest Infestation, or Disease Infection.
-  3.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments).
+  3.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments). The response should be a string with each tip on a new line.
   4.  **Recommendations**: Provide a list of treatments categorized as "Home-made" (DIY solutions) and "Market-Product" (commercial products). Provide 2-3 recommendations for each category.
 
   Respond in a supportive and encouraging tone. Fill out all fields in the output schema.

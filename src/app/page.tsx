@@ -4,12 +4,12 @@ import { useFormState, useFormStatus } from "react-dom";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { analyzePlant } from "@/app/actions";
-import { toast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { LogoIcon } from "@/components/icons/logo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { UploadCloud, X, Loader2 } from "lucide-react";
+import { UploadCloud, X, Loader2, ArrowLeft } from "lucide-react";
 import { AnalysisResult } from "@/components/plant-dr/analysis-result";
 
 const initialState = { data: null, error: null };
@@ -17,7 +17,7 @@ const initialState = { data: null, error: null };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full" size="lg">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -36,6 +36,7 @@ export default function Home() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const [showResult, setShowResult] = useState(false);
 
   useEffect(() => {
     if (state.error) {
@@ -44,6 +45,10 @@ export default function Home() {
         title: "Analysis Failed",
         description: state.error,
       });
+      setShowResult(false);
+    }
+    if (state.data) {
+      setShowResult(true);
     }
   }, [state]);
 
@@ -68,17 +73,20 @@ export default function Home() {
   const handleReset = () => {
     formRef.current?.reset();
     clearImage();
-    // This doesn't reset useFormState, but we hide the result, so it's a visual reset.
-    // A full reset would require a more complex state management or component remount.
-    window.location.reload();
+    setShowResult(false);
+    // A soft reset to allow a new analysis without a full page reload.
+    // We can enhance this to fully clear the form state if needed.
+    initialState.data = null;
+    initialState.error = null;
   };
-
-  if (state.data && !pending) {
+  
+  if (showResult && state.data && !pending) {
     return (
-      <div className="container mx-auto max-w-2xl px-4 py-8 sm:py-16">
+      <div className="container mx-auto max-w-3xl px-4 py-8 sm:py-12">
         <AnalysisResult result={state.data} />
-        <div className="mt-6 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Button onClick={handleReset} variant="outline">
+            <ArrowLeft className="mr-2 h-4 w-4" />
             Diagnose Another Plant
           </Button>
         </div>
@@ -136,10 +144,10 @@ export default function Home() {
                     </Button>
                   </>
                 ) : (
-                  <div className="flex h-64 w-full flex-col items-center justify-center rounded-md border-2 border-dashed border-border bg-secondary/50 transition-colors hover:border-primary hover:bg-secondary">
+                  <div className="flex h-64 w-full flex-col items-center justify-center rounded-md border-2 border-dashed border-border bg-card transition-colors hover:border-primary hover:bg-secondary/50">
                     <UploadCloud className="h-10 w-10 text-muted-foreground" />
                     <p className="mt-2 font-medium text-foreground">
-                      Click to upload an image
+                      Click or drag to upload an image
                     </p>
                     <p className="text-sm text-muted-foreground">
                       PNG, JPG, or WEBP. Max 5MB.
