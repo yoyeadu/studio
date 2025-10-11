@@ -14,11 +14,15 @@ export function LogoIcon(props: SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <path d="M12 8c-2.5 0-4.5 2-4.5 4.5S9.5 17 12 17s4.5-2 4.5-4.5S14.5 8 12 8z" />
-      <path d="M12 12.5V3" />
-      <path d="M5 19.5v-3.5a2.5 2.5 0 0 1 2.5-2.5h1" />
-      <path d="M19 19.5v-3.5a2.5 2.5 0 0 0-2.5-2.5h-1" />
-      <circle cx="12" cy="12.5" r="7.5" />
+      <path d="M4 18a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V6a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4Z" />
+      <path d="M8 8v7c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V8" />
+      <path d="M8 8a2 2 0 1 0-4 0" />
+      <path d="M16 8a2 2 0 1 1 4 0" />
+      <path d="M12 17v2a2.5 2.5 0 0 1-5 0" />
+      <path d="M17 19a2.5 2.5 0 0 1-5 0" />
+      <path d="M12.5 3c-.3 1.2-.5 2.5-.5 4 0 2.2 1.8 4 4 4" />
+      <path d="m14 4 2 2" />
+      <path d="m18 6-2-2" />
     </svg>
   );
 }
