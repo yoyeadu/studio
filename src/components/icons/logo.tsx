@@ -20,6 +20,7 @@ export function LogoIcon(props: SVGProps<SVGSVGElement>) {
       <path d="M12.4 13.5c-1.2 0-2.3-.5-3.1-1.3-.8-.8-1.3-1.9-1.3-3.1" />
       <path d="M12.4 13.5c1.2 0 2.3-.5 3.1-1.3.8-.8 1.3-1.9 1.3-3.1" />
       <path d="M12.4 13.5v4c0 1.5-.5 3-2 4" />
+      <path d="M12.4 13.5v4c0 1.5.5 3 2 4" />
       <circle cx="10.4" cy="21.5" r="1" fill="currentColor" />
     </svg>
   );
