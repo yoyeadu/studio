@@ -31,6 +31,7 @@ const AnalyzePlantConditionAndGenerateCareTipsOutputSchema = z.object({
     .enum(['Fruit', 'Vegetable', 'Indoor', 'Outdoor', 'Ornamental'])
     .describe('The type of the plant.'),
   diagnosis: z.string().describe('The diagnosis of the plant condition.'),
+  cause: z.string().describe("The likely cause of the plant's condition."),
   careTips: z.string().describe('Tailored care tips for the plant.'),
   recommendations: z.object({
     homeMade: z.array(z.string()).describe('List of home-made treatments with specific measurements (e.g., "Mix 1 tbsp of neem oil in 1 liter of water.").'),
@@ -58,8 +59,9 @@ const analyzePlantConditionAndGenerateCareTipsPrompt = ai.definePrompt({
 
   1.  **Identification**: Identify the common name of the plant and classify it into one of the following types: Fruit, Vegetable, Indoor, Outdoor, Ornamental.
   2.  **Diagnosis**: Classify the plant's condition into one of the following categories: Healthy, Nutrient Deficiency, Pest Infestation, or Disease Infection.
-  3.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments). The response should be a string with each tip on a new line.
-  4.  **Recommendations**: Provide a list of treatments categorized as "Home-made" and "Market-Product".
+  3.  **Cause**: Clearly state the likely cause for the diagnosed condition in a concise sentence or two.
+  4.  **Care Tips**: Provide 2-4 clear, plant-type-specific immediate care tips (e.g., watering schedule, organic remedy, or light adjustments). The response should be a string with each tip on a new line.
+  5.  **Recommendations**: Provide a list of treatments categorized as "Home-made" and "Market-Product".
       - For "Home-made" treatments, provide 2-3 recommendations with specific measurements and instructions (e.g., "Mix 1 tablespoon of baking soda and 1 teaspoon of mild soap in 1 gallon of water. Spray on leaves.").
       - For "Market-Product" treatments, provide 2-3 recommendations with the exact product name and its primary purpose in parentheses (e.g., "Garden Safe Fungicide3 (for fungal diseases)").
 

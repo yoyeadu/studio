@@ -2,8 +2,9 @@ import type { AnalyzePlantConditionAndGenerateCareTipsOutput } from "@/ai/flows/
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { CheckCircle2, AlertTriangle, Leaf, Droplets, Sun, Bug, HeartPulse, ShoppingCart, Home } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Leaf, Droplets, Sun, Bug, HeartPulse, ShoppingCart, Home, Thermometer } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "../ui/separator";
 
 type AnalysisResultProps = {
   result: AnalyzePlantConditionAndGenerateCareTipsOutput;
@@ -54,16 +55,23 @@ export function AnalysisResult({ result }: AnalysisResultProps) {
                 <p className="text-muted-foreground">Keep up the great care. 🌱</p>
             </div>
           ) : (
-            <div>
-              <h3 className="mb-4 text-lg font-semibold text-foreground">Immediate Care Tips</h3>
-              <ul className="space-y-4">
-                {careTips.map((tip, index) => (
-                  <li key={index} className="flex items-start gap-4">
-                    <div className="flex-shrink-0 mt-1">{getIconForTip(tip)}</div>
-                    <span className="text-foreground">{tip}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="space-y-6">
+              <div>
+                <h3 className="mb-2 text-lg font-semibold text-foreground">Likely Cause</h3>
+                <p className="text-muted-foreground">{result.cause}</p>
+              </div>
+              <Separator />
+              <div>
+                <h3 className="mb-4 text-lg font-semibold text-foreground">Immediate Care Tips</h3>
+                <ul className="space-y-4">
+                  {careTips.map((tip, index) => (
+                    <li key={index} className="flex items-start gap-4">
+                      <div className="flex-shrink-0 mt-1">{getIconForTip(tip)}</div>
+                      <span className="text-foreground">{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
         </CardContent>
