@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { analyzePlant } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import { LogoIcon } from "@/components/icons/logo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
@@ -103,7 +102,6 @@ export default function Home() {
     <div className="container mx-auto max-w-2xl px-4 py-8 sm:py-16">
       <div className="flex flex-col items-center text-center">
         <div className="flex items-center gap-3">
-          <LogoIcon className="h-10 w-10 text-primary" />
           <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
             Plant Dr.
           </h1>
