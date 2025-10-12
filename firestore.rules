@@ -1,0 +1,32 @@
+/**
+ * @fileoverview Firestore Security Rules for Plant Dr.
+ *
+ * Core Philosophy:
+ * This ruleset allows completely public read access to all plant analysis data. Write operations are completely disallowed in the absence of user accounts, reflecting the application's current account-free design.
+ *
+ * Data Structure:
+ * All plant analysis records are stored in the top-level `/plant_analyses` collection.
+ *
+ * Key Security Decisions:
+ * - User listing is implicitly allowed because the collection is public.
+ * - No write operations are permitted without authentication.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Grants public read access to plant analysis records. All write operations are forbidden.
+     * @path /plant_analyses/{plantAnalysisId}
+     * @allow (get, list) User can read any plant analysis record.
+     * @deny (create, update, delete) No one can create, update, or delete plant analysis records in the current account-free version.
+     * @principle Allows public read access and denies all writes in the absence of user authentication.
+     */
+    match /plant_analyses/{plantAnalysisId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
