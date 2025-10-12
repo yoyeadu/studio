@@ -21,6 +21,8 @@ export function LogoIcon(props: SVGProps<SVGSVGElement>) {
       <path d="M9 7v5.5A4.5 4.5 0 0 0 13.5 17h0a4.5 4.5 0 0 0 4.5-4.5V7" />
       <path d="M12 15.5V7" />
       <path d="M18 7c0-1.5-1-3.5-3-3.5" />
+      <path d="m12 11 2-2" />
+      <path d="m14 13-2-2" />
     </svg>
   );
 }
