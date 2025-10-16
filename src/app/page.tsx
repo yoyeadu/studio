@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { UploadCloud, X, Loader2, ArrowLeft } from "lucide-react";
+import { UploadCloud, X, Loader2, ArrowLeft, Leaf } from "lucide-react";
 import { AnalysisResult } from "@/components/plant-dr/analysis-result";
 
 const initialState = { data: null, error: null };
@@ -102,6 +102,7 @@ export default function Home() {
     <div className="container mx-auto max-w-2xl px-4 py-8 sm:py-16">
       <div className="flex flex-col items-center text-center">
         <div className="flex items-center gap-3">
+          <Leaf className="h-10 w-10 text-primary" />
           <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
             Plant Dr.
           </h1>
