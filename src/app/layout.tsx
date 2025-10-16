@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
-  title: "Plant Dr. | AI-Powered Plant Health Diagnosis",
+  title: "AI Plant Dr. | AI-Powered Plant Health Diagnosis",
   description:
     "Instantly diagnose your plant's health with AI. Upload a photo to get a diagnosis and care tips.",
 };
