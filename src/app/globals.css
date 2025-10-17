@@ -8,24 +8,24 @@ body {
 
 @layer base {
   :root {
-    --background: 60 33% 97%; /* Broken White: #F8F8F5 */
+    --background: 80 70% 95%; /* Lemon Green */
     --foreground: 135 5% 20%;
     --card: 0 0% 100%;
     --card-foreground: 135 5% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 135 5% 20%;
-    --primary: 135 41% 62%; /* Leaf Green: #6DC381 */
+    --primary: 135 41% 62%; /* Leaf Green */
     --primary-foreground: 0 0% 100%;
-    --secondary: 122 58% 92%; /* Very Light Green: #DFF5E0 */
+    --secondary: 80 60% 90%; /* Lighter Lemon Green */
     --secondary-foreground: 135 5% 20%;
-    --muted: 122 58% 92%;
+    --muted: 80 60% 90%;
     --muted-foreground: 135 5% 40%;
-    --accent: 134 40% 54%; /* Accent Green: #5CB873 */
+    --accent: 134 40% 54%; /* Accent Green */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 122 20% 88%;
-    --input: 122 20% 88%;
+    --border: 80 30% 85%;
+    --input: 80 30% 85%;
     --ring: 135 41% 62%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
