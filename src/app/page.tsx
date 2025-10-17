@@ -103,8 +103,8 @@ export default function Home() {
     <div className="container mx-auto max-w-2xl px-4 py-8 sm:py-16">
       <div className="flex flex-col items-center text-center">
         <div className="flex items-center gap-3">
-          <SyringeIcon className="h-10 w-10 text-primary" />
-          <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
+          <SyringeIcon className="h-12 w-12 text-primary" />
+          <h1 className="text-5xl font-bold tracking-tighter text-foreground sm:text-6xl">
             AI Plant Dr.
           </h1>
         </div>
